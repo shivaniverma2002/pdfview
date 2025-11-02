@@ -1,0 +1,47 @@
+/* ---- Universal A4 Container ---- */
+.a4-container {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  padding: 15mm;
+  background: white;
+  box-sizing: border-box;
+  overflow: hidden;
+  page-break-after: always;
+}
+
+/* Prevent extra white background box */
+body {
+  background: #f3f4f6;
+}
+
+/* ---- Printing Rules ---- */
+@media print {
+  html, body {
+    width: 210mm;
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .a4-container {
+    margin: 0 auto;
+    padding: 20mm;
+    width: 210mm;
+    min-height: 297mm !important;
+    page-break-after: always;
+    box-shadow: none;
+    overflow: visible;
+    box-shadow: none !important;
+    
+  }
+
+  /* Make sure every section starts cleanly on a new page if too long */
+  .page-break {
+    page-break-before: always;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
